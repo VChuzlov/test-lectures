@@ -1,0 +1,128 @@
+/* Локальный style.css лекции.
+   Всё общее лежит в shared/style.css — здесь только то, что специфично
+   для этой лекции. Так тема правится в одном месте на весь курс. */
+
+@import '../../shared/style.css';
+
+/* Фоны титульного слайда.
+   Путь обязан быть написан ЗДЕСЬ, в css внутри папки лекции: тогда это
+   обычный для Vite случай — он сам подставит хеш и базовый URL при сборке.
+   Файлы кладёт tools/build_site.py из shared/pics/, вручную копировать не
+   нужно. Шторка и классы cover-bg / cover-body — в shared/style.css, раздел 5. */
+.cover-bg {
+  background-image: var(--cover-scrim), url('./pics/cover-light.jpg');
+}
+
+html.dark .cover-bg {
+  background-image: var(--cover-scrim), url('./pics/cover-dark.jpg');
+}
+
+
+/* ── Вывод программы ─────────────────────────────────────────────────────────
+   Табуляция в выводе -- как в консоли Python, через 8 позиций.              */
+.output { tab-size: 8; }
+
+
+/* ── Плашки условий задачи (слайд «Расчёт газового баллона») ──────────────
+   <div class="conds"><span><b>а</b>25 °C</span>…</div>
+   Три плашки в ряд; буква пункта -- в кружке слева.                       */
+.conds {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0.7rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.conds span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.9rem 0.25rem 0.35rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 2px solid var(--brand);
+  border-radius: 8px;
+}
+.conds b {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--surface);
+  background: var(--brand);
+}
+
+
+/* ── Длинная программа мелким кеглем ───────────────────────────────────────
+   <div class="code-sm"> ```python … ``` </div>
+   Slidev задаёт размер кода переменными, их и переопределяем.               */
+.code-sm {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 15px;
+}
+
+
+/* ── Итоговая программа на весь слайд ──────────────────────────────────────
+   <div class="code-xs"> ```python … ``` </div>
+   Кегль тот же, что у code-sm, но межстрочный интервал меньше: в классе
+   Cylinder 34 строки (слайд 28), иначе они не помещаются под заголовком.   */
+.code-xs {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 13px;
+}
+.code-xs pre code,
+.code-xs pre .line { line-height: 13px !important; }
+
+
+/* ── Две колонки, левая шире: длинный код слева, вывод справа ──────────────
+   <div class="cols-wide"> …код… …вывод… </div>                             */
+.cols-wide {
+  display: grid;
+  gap: 1.1em;
+  align-items: start;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+
+/* ── Повтор функции с другого слайда ───────────────────────────────────────
+   <div class="recall" data-from="Повтор со слайда 3"> ```python … ``` </div>
+   Пунктирная рамка и подпись сверху показывают, что код не новый, а повторён
+   для самодостаточности примера: рамка + код под ней = целая программа.     */
+.recall {
+  position: relative;
+  margin: 0.15rem 0 0.45rem;
+  padding: 1.05rem 0.3rem 0.15rem;
+  border: 1.5px dashed var(--ink-muted);
+  border-radius: 6px;
+  font-size: 0.85em;
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 15px;
+}
+.recall::before {
+  content: attr(data-from);
+  position: absolute;
+  top: 0.12rem;
+  left: 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+.recall pre,
+.recall .slidev-code-wrapper { margin: 0 !important; }
+.recall p { margin: 0.1em 0.3em 0.3em; }
+
+
+/* ── Сводная таблица на 8 строк (слайд «Где что объявляется») ────────────── */
+.tight-table table { font-size: 0.68em; }
+.tight-table td, .tight-table th { padding: 2px 6px; }
+
+
+/* ── Итоговая программа целиком на одном слайде: межстрочный интервал меньше */
+.code-tight { --slidev-code-line-height: 14px; }
+.code-tight pre code,
+.code-tight pre .line { line-height: 14px !important; }
