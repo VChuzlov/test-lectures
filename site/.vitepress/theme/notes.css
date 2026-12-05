@@ -206,3 +206,46 @@ html.dark {
 /* Текст только для конспекта: <div class="konspekt">…</div> в slides.md.
    На слайдах он скрыт правилом в shared/style.css. */
 .vp-doc .konspekt { display: block; }
+
+/* В конспекте код, его вывод и пояснения читаются сверху вниз. */
+.vp-doc .cols-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.vp-doc :is(.cols-wide, .cols-2) > div { min-width: 0; }
+.vp-doc .code-xs pre :is(code, .line) {
+  line-height: var(--vp-code-line-height) !important;
+}
+
+.vp-doc .recall {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  font-size: 1em;
+}
+.vp-doc .recall::before {
+  position: static;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+.vp-doc .recall div[class*='language-'] { margin: 0; }
+.vp-doc .tight-table table { font-size: 0.95em; }
+.vp-doc .tight-table :is(th, td) {
+  padding: 0.45em 0.65em;
+  white-space: normal;
+  vertical-align: top;
+}
+.vp-doc .tight-table { overflow-x: auto; }
+.vp-doc .tight-table code { white-space: normal; }
+
+@media (max-width: 639px) {
+  .vp-doc :is(.cols-wide, .cols-2, .answer) :is(div[class*='language-'], .output) {
+    margin-inline: 0;
+  }
+}
+
+
+@media (max-width: 359px) {
+  .VPNavBarTitle .title { font-size: 0.875rem; }
+}
