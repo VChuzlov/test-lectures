@@ -35,6 +35,7 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
+      { text: 'Экзамен', link: '/exam/' },
       { text: 'Конспекты', link: lectures.length ? `/konspekt/${lectures[0].folder}/` : '/' },
     ],
     sidebar: [

@@ -5,6 +5,10 @@ hero:
   name: Основы программирования 1.2.0
   text: Лекции и конспекты
   tagline: осенний семестр 2026/27
+  actions:
+    - theme: brand
+      text: Вопросы к экзамену
+      link: /exam/
 ---
 
 <script setup>
