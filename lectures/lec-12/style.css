@@ -1,0 +1,105 @@
+@import '../../shared/style.css';
+
+.cover-bg { background-image: var(--cover-scrim), url('./pics/cover-light.jpg'); }
+html.dark .cover-bg { background-image: var(--cover-scrim), url('./pics/cover-dark.jpg'); }
+
+.slidev-layout { --slidev-code-font-size: 15px; --slidev-code-line-height: 20px; }
+.slidev-layout h1 + p { opacity: 1; }
+.slidev-layout .slide-no { top: 10px; right: 56px; }
+.slidev-layout .output { color: var(--ink); }
+.slidev-layout .traceback { border-left: 4px solid var(--accent-danger); }
+
+.slidev-layout .figures-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.figures-row > figure { flex: 1; }
+
+.code-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: 20px;
+  margin: 12px 0;
+}
+.listing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  --slidev-code-font-size: 14px;
+  --slidev-code-line-height: 18px;
+}
+.listing > div { min-width: 0; }
+.listing.validation { grid-template-columns: 40% 1fr; align-items: center; }
+.slidev-layout pre.slidev-code { line-height: 20px !important; }
+.slidev-layout .listing pre.slidev-code { line-height: 18px !important; }
+.slidev-layout figure.story-icon svg { height: var(--figure-height, 136px); max-width: 100%; }
+.slidev-layout figure.story-icon { margin: 0; }
+.slidev-layout figure.story-icon figcaption { margin-top: 1px; }
+.slidev-layout .vehicle-pair { --figure-height: 113px; }
+.slidev-layout .dispatch { --figure-height: 68px; margin: 12px 0; }
+
+.paint-change, .state-path, .sum-path, .gauges {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 0.94em;
+}
+.sum-path > div, .state-path > div {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+.sum-path > div:last-child {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.paint-change { grid-template-columns: 1fr 1fr 1fr; --figure-height: 138px; }
+.paint-change > div { display: grid; justify-items: center; line-height: 1.35; }
+.paint-change b { color: var(--brand); }
+.gauges, .state-path, .sum-path {
+  grid-template-columns: 1fr 32px 1fr 32px 1fr;
+}
+.gauges { margin-top: 8px; }
+.gauges figure svg { height: 81px; }
+.gauges i, .state-path i, .sum-path i {
+  color: var(--brand);
+  font-size: 1.5em;
+  font-style: normal;
+}
+.state-path small, .sum-path small {
+  display: block;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+}
+.lookups, .routes { margin: 14px 0; font-size: 0.92em; }
+.lookups > div, .routes > div {
+  display: grid;
+  grid-template-columns: 1fr 35px 1.3fr 35px 1.1fr;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.routes > div { grid-template-columns: 100px 38px 1fr 38px 1.3fr; }
+.routes > div:first-child { background: var(--brand-soft); }
+.routes > div:last-child { background: var(--accent-warn-soft); }
+.lookups span:nth-child(even), .routes span:nth-child(even) { color: var(--brand); font-size: 1.4em; }
+.cycle-window { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 4px; margin: 14px 0; text-align: center; }
+.cycle-window span { padding: 7px; background: var(--brand-soft); border-bottom: 3px solid var(--brand); }
+.cycle-window span:last-child { background: var(--accent-warn-soft); border-bottom: 3px dashed var(--accent-warn); }
+.materials { display: grid; gap: 10px; font-size: 0.89em; margin-top: 16px; }
+
+.pair-pets { display: grid; grid-template-columns: 1fr 1fr; --figure-height: 94px; }
+.slidev-layout.chapter > p { align-self: stretch; color: var(--ink-2); line-height: 1.5; margin-top: 12px; font-size: 1.12em; }
+.slidev-layout.chapter h1 { line-height: 1.17; }
+.slidev-layout .schedule { grid-template-columns: 1.4fr 1fr; align-items: center; }
+.paint-change code { white-space: pre; }
+.op-intro { margin-top: 18px; width: 100%; }
+.op-intro > div { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; text-align: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.op-intro span { color: var(--brand); }

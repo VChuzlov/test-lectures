@@ -1,0 +1,20 @@
+{
+  "name": "lec-12",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export:pdf": "slidev export --format pdf --timeout 120000 --output slides-export.pdf && node assemble_handout.mjs slides-export.pdf",
+    "export:pdf-dark": "slidev export --dark --format pdf --timeout 120000 --output slides-export-dark.pdf && node assemble_handout.mjs slides-export-dark.pdf"
+  },
+  "dependencies": {
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.24"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.20.1",
+    "pdf-lib": "^1.17.1",
+    "playwright-chromium": "^1.66.0"
+  }
+}
