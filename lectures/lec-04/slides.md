@@ -839,7 +839,7 @@ image: /pics/photo_2026-02-19_14-53-38.jpg
 
 # Примеры использования методов строк
 
-<div class='cols-2'>
+<div class="cols-2" data-notes-join="1-3">
 
 <div>
 
@@ -861,7 +861,8 @@ print(c)
 <pre class="output">Java!
 Python!
 C++!
-Fortran!</pre>
+Fortran!
+</pre>
 
 </div>
 

@@ -1098,7 +1098,7 @@ print(split_elements('Fe2O3'), split_elements('C3H8'))
 
 <div class="crumb">is_balanced → count_atoms → <b>parse_formula</b> → split_elements, <b>split_symbol</b></div>
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 
@@ -1294,7 +1294,7 @@ print(count_atoms(right) - count_atoms(left))
 
 # Данные изменились: кристаллогидраты
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="2-3">
 
 <div>
 
@@ -1311,7 +1311,11 @@ def count_atoms(side):
     """Атомы: '2CO2 + 3H2O' -> O: 7, H: 6, C: 2."""
     side = side.replace('·', ' + ')   # кристаллогидрат
     atoms = Counter()
-    ...                               # без изменений
+    for term in side.split(' + '):
+        k, formula = split_coef(term)
+        for symbol, n in parse_formula(formula).items():
+            atoms[symbol] += k * n
+    return atoms
 ```
 
 </div>

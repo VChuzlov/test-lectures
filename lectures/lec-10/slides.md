@@ -154,7 +154,7 @@ image: /pics/photo_2026-02-19_14-53-38.jpg
 
 # Функция как значение
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <div>
 
@@ -257,7 +257,7 @@ K &lt;lambda&gt; 300</pre>
 
 # Функция, которая принимает функцию
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 
@@ -309,7 +309,7 @@ print(apply_all(lambda p: p * 1000, [100, 250]))
 
 # `map`: обработка каждого элемента
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <div>
 
@@ -616,7 +616,7 @@ print(next_sample(), next_sample(), next_sample())
 
 # Что напечатает эта программа?
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 
@@ -924,7 +924,7 @@ print(type(volume_at_25c))
 
 # Декоратор: функция-обёртка
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div class="code-sm">
 
@@ -1032,7 +1032,7 @@ def count_calls(func: Callable) -> Callable:
 
 </div>
 
-Код слева с этим декоратором выводит:
+Заново определим `moles` и вызовем `help`.
 
 <pre class="output">Help on function moles in module __main__:
 
@@ -1053,7 +1053,7 @@ moles(m: float, M: float) -> float
 
 # Что напечатает эта программа?
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 

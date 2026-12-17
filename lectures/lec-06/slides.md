@@ -1523,7 +1523,7 @@ solutions = [
 ]
 ```
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-3">
 
 <div>
 

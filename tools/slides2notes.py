@@ -230,6 +230,47 @@ LISTING = re.compile(
 PYTHON_BLOCK = re.compile(r'^```python\n(.*?)\n```[ \t]*$', re.M | re.S)
 
 
+# data-notes-join="1-2" объединяет указанные блоки Python на одном слайде.
+# Без явной пометки оставляем сравнения и упражнения раздельными.
+NOTES_JOIN = re.compile(r' data-notes-join="(\d+)-(\d+)"')
+RECALL_CODE = re.compile(r'<div class="recall" data-from="([^"]+)">\s*'
+                         r'```python\n(.*?)\n```\s*</div>', re.S)
+CODE_OUTPUT = re.compile(r"""\s*<(pre|div) class=["']output["']>(.*?)</\1>""", re.S)
+
+
+def join_program(text: str) -> str:
+    marker = NOTES_JOIN.search(text)
+    if not marker:
+        return text
+    first, last = map(int, marker.groups())
+    text = NOTES_JOIN.sub("", text)
+    # Подпись относится только к повторяемой части программы.
+    text = RECALL_CODE.sub(r"```python\n# \1\n\2\n```", text)
+    blocks = list(PYTHON_BLOCK.finditer(text))
+    if not 1 <= first < last <= len(blocks):
+        raise ValueError(f"Неверный диапазон блоков Python: {first}-{last}")
+    selected = blocks[first - 1:last]
+    if re.search(r"</?details\b", text[selected[0].start():selected[-1].end()]):
+        raise ValueError("Нельзя объединять вопрос с ответом")
+
+    # Собираем код и результаты в исходном порядке. Пояснения и блоки
+    # «Ответ» остаются за пределами кода.
+    start = cursor = selected[0].start()
+    code, outputs, rest = [], [], []
+    for block in selected:
+        rest.append(text[cursor:block.start()])
+        code.append(block[1].rstrip())
+        cursor = block.end()
+        output = CODE_OUTPUT.match(text, cursor)
+        if output:
+            outputs.append(output[2])
+            cursor = output.end()
+    program = "```python\n" + "\n\n".join(code) + "\n```"
+    if outputs:
+        program += '\n\n<pre class="output">' + "\n".join(outputs) + "</pre>"
+    return text[:start] + program + "".join(rest) + text[cursor:]
+
+
 def merge_listing(text: str, classes: dict[str, str]) -> str:
     listing = LISTING.search(text)
     if not listing:
@@ -316,6 +357,7 @@ def convert(folder: Path, slides_base: str) -> dict:
             prev_title, last_ref_idx, sec_idx = t, None, len(body) - 1
             continue
         text, note = clean_slide(drop_first_h1(s["text"]))
+        text = join_program(text)
         text = merge_listing(text, classes)
         notes_skipped += bool(note)
         if chapter:

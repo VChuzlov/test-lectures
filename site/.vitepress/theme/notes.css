@@ -248,13 +248,75 @@ html.dark {
 
 @media (max-width: 359px) {
   .VPNavBarTitle .title { font-size: 0.875rem; }
+  .Layout[class*="lec-"] .VPNavBarTitle .title { font-size: 0.8125rem; }
 }
 
-/* ЛК-12. Ширина конспекта зависит от обеих боковых панелей VitePress. */
-.lec-12 .vp-doc {
-  container-type: inline-size;
-  overflow-wrap: break-word;
+/* Конспект занимает разную ширину в зависимости от боковых панелей. */
+.Layout[class*="lec-"] .vp-doc { container-type: inline-size; overflow-wrap: break-word; }
+.lec-01 .vp-doc .flex-1 { min-width: 0; overflow-wrap: anywhere; }
 
+/* При переносе длинной строки сохраняем отступы исходного кода и
+   отступаем на два знака для продолжения. Копируется исходный Python. */
+.Layout[class*="lec-"] .vp-doc pre.shiki .line {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+@container (max-width: 630px) {
+  .Layout[class*="lec-"] .vp-doc pre.shiki code { padding-inline: 16px; font-size: 0.85rem; }
+}
+
+/* Табуляция и границы среза в лекции 4. */
+.vp-doc .tabs { --pos: min(1.55rem, 5cqi); }
+.vp-doc .cut { grid-template-columns: repeat(7, min(3.2rem, 14cqi)); }
+.vp-doc .seq table { max-width: 100%; }
+
+/* Разная разметка у шести уравнений в лекции 7 и одного в лекции 8.
+   При переходах между страницами VitePress сохраняет стили обеих лекций. */
+.lec-07 .vp-doc .eqs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.6rem;
+  font-size: clamp(0.9rem, 5.4cqi, 1.05rem);
+}
+.lec-07 .vp-doc .eqs span { padding: 0.4rem; gap: 0.5rem; }
+.lec-07 .vp-doc .eqs b { flex: none; }
+.lec-08 .vp-doc .eqs { display: flex; font-size: min(1.35rem, 6cqi); }
+
+/* На узком экране пояснение располагается под вызовом функции. */
+@container (max-width: 590px) {
+  .vp-doc .tree {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+    line-height: 1.5;
+  }
+  .vp-doc .tree > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .vp-doc .tree i { margin: 0.15rem 0 0.8rem; color: var(--ink-2); }
+  .vp-doc .tree i:last-child { margin-bottom: 0; }
+  .vp-doc .salts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    font-size: min(1.1rem, 5cqi);
+    gap: 0.35rem;
+  }
+  .vp-doc .salts b { grid-column: 1 / -1; }
+  .vp-doc .salts span { min-width: 0; padding: 0.25rem 0; }
+  .vp-doc .venns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vp-doc .venns figure svg { display: block; max-width: 8rem; width: 90%; }
+}
+@container (max-width: 400px) {
+  .vp-doc .seq table { border-spacing: 3px; }
+  .vp-doc .seq th { padding-right: 0.35rem; }
+  .vp-doc .seq.wide tr.chr td { font-size: min(1.25em, 5.4cqi); }
+  .vp-doc .tabs .t { padding-inline: 0.1rem; }
+  .vp-doc .tabs b { font-size: min(0.72rem, 3.5cqi); }
+}
+
+/* Схемы и примеры лекции 12. */
+.lec-12 .vp-doc {
   /* Код, результат и пояснения идут друг за другом. */
   & .code-figure {
     display: flex;
@@ -283,20 +345,6 @@ html.dark {
   & .exceptions .family::after { inset-inline: calc(100% / 7); }
 
   @container (max-width: 630px) {
-    /* Перенос длинной строки виден по отступу. Исходный код при копировании сохраняется. */
-    & pre.shiki code {
-      padding-inline: 16px;
-      font-size: 0.85rem;
-    }
-    & pre.shiki .line {
-      display: inline-block;
-      width: 100%;
-      vertical-align: top;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      padding-left: 2ch;
-      text-indent: -2ch;
-    }
     & .dispatch { grid-template-columns: 20% 36% 44%; }
     & .dispatch .method::before,
     & .dispatch .method::after { display: none; }
@@ -365,7 +413,6 @@ html.dark {
 }
 
 @media (max-width: 359px) {
-  .lec-12 .VPNavBarTitle .title { font-size: 0.8125rem; }
   .lec-12 .vp-doc :is(th, td) { padding-inline: 0.45em; }
   .lec-12 .vp-doc .subclasses code { padding: 0; font-size: 0.85em; }
 }

@@ -413,7 +413,7 @@ print(round(cyl.mass(), 2))
 
 # Свойство или метод
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <div class="code-xs">
 
@@ -585,7 +585,7 @@ print(round(cyl.amount(), 1))
 
 # Что напечатает эта программа?
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 
@@ -697,7 +697,7 @@ zoom: 0.9
 
 # Методы `__str__()` и `__repr__()`
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <!-- <div class="code-sm"> -->
 
@@ -818,7 +818,7 @@ True</pre>
 
 # Что напечатает эта программа?
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div>
 
@@ -895,7 +895,7 @@ image: /pics/photo_2026-02-19_14-53-38.jpg
 
 # Декоратор `@property`: вычисляемое свойство
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <div class="code-sm">
 
@@ -958,7 +958,7 @@ print(round(cyl.density, 2))
 
 # Свойство только для чтения
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <div class="code-xs">
 
@@ -1127,7 +1127,7 @@ zoom: 0.9
 
 # `@classmethod`: другой способ создания объекта
 
-<div class="cols-wide">
+<div class="cols-wide" data-notes-join="1-2">
 
 <!-- <div class="code-xs"> -->
 
@@ -1215,7 +1215,7 @@ print(cyl.pressure, cyl.temperature, round(cyl.amount(), 2))
 
 # Что напечатает эта программа?
 
-<div class="cols-2">
+<div class="cols-2" data-notes-join="1-2">
 
 <div class="code-xs">
 
