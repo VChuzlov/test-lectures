@@ -249,3 +249,123 @@ html.dark {
 @media (max-width: 359px) {
   .VPNavBarTitle .title { font-size: 0.875rem; }
 }
+
+/* ЛК-12. Ширина конспекта зависит от обеих боковых панелей VitePress. */
+.lec-12 .vp-doc {
+  container-type: inline-size;
+  overflow-wrap: break-word;
+
+  /* Код, результат и пояснения идут друг за другом. */
+  & .code-figure {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+  }
+  & a.konspekt { display: inline; }
+  & :is(.figures-row, .paint-change, .sum-path) { margin-bottom: 1.5rem; }
+  & .gauges figure { margin: 0; }
+  & .inheritance .parent { max-width: 100%; }
+  & .inheritance :is(.parent, .subclasses div) { border-radius: 6px; }
+  & .inheritance code { overflow-wrap: anywhere; }
+  & .inheritance svg { height: auto; }
+  & table { display: table; width: 100%; }
+  & :is(th, td) { padding: 0.45em 0.7em; vertical-align: top; }
+
+  & .exceptions { width: 100%; }
+  & .exceptions code {
+    width: auto;
+    padding: 0.3em 0.5em;
+    font-size: clamp(11px, 3.8cqi, 15px);
+  }
+  & .exceptions .family { grid-template-columns: 2fr 3fr 2fr; }
+  & .exceptions .family::after { inset-inline: calc(100% / 7); }
+
+  @container (max-width: 630px) {
+    /* Перенос длинной строки виден по отступу. Исходный код при копировании сохраняется. */
+    & pre.shiki code {
+      padding-inline: 16px;
+      font-size: 0.85rem;
+    }
+    & pre.shiki .line {
+      display: inline-block;
+      width: 100%;
+      vertical-align: top;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding-left: 2ch;
+      text-indent: -2ch;
+    }
+    & .dispatch { grid-template-columns: 20% 36% 44%; }
+    & .dispatch .method::before,
+    & .dispatch .method::after { display: none; }
+    & .timeline text { font-size: 22px; }
+  }
+
+  @container (max-width: 520px) {
+    & .dispatch {
+      grid-template-columns: 25% 1fr;
+      gap: 0 8px;
+    }
+    & .dispatch > span { display: none; }
+    & .dispatch figure { grid-row: span 2; }
+    & .dispatch .method { margin-top: 10px; border-radius: 6px; }
+    & .dispatch .method + div { padding: 4px 0; }
+    & .timeline { overflow: visible; }
+    & .timeline text { font-size: 29px; }
+
+    & .paint-change { grid-template-columns: 1fr 1fr; }
+    & .paint-change > div { grid-column: 1 / -1; grid-row: 1; }
+    & .paint-change .story-icon svg { height: auto; }
+    & .vehicle-pair { flex-direction: column; }
+    & .inheritance .subclasses { gap: 8px; }
+    & .inheritance .subclasses div { padding: 4px 2px; font-size: 0.87em; }
+    & .gauges {
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 2px;
+    }
+    & .gauges svg { height: auto; }
+    & .gauges svg text { font-size: 18px; }
+    & .gauges i { font-size: 1em; }
+
+    & :is(.lookups, .routes) > div,
+    & :is(.state-path, .sum-path) {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      justify-items: center;
+    }
+    & :is(.state-path, .sum-path) > div { width: 100%; }
+    & :is(.lookups, .routes) span:nth-child(even),
+    & .state-path i,
+    & .sum-path i:last-of-type {
+      transform: rotate(90deg);
+      line-height: 1;
+    }
+
+    /* В узкой колонке каждая строка трёхколоночной таблицы читается сверху вниз. */
+    & table:has(th:nth-child(3)) {
+      &, & tbody, & tr { display: block; }
+      & thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      & tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      & td { display: block; border: 0; }
+      & td:first-child { background: var(--brand-soft); }
+    }
+  }
+}
+
+@media (max-width: 359px) {
+  .lec-12 .VPNavBarTitle .title { font-size: 0.8125rem; }
+  .lec-12 .vp-doc :is(th, td) { padding-inline: 0.45em; }
+  .lec-12 .vp-doc .subclasses code { padding: 0; font-size: 0.85em; }
+}

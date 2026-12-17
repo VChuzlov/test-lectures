@@ -20,8 +20,8 @@ slides2notes.py — сделать из слайдов Slidev страницы �
   * текст, который нужен только в конспекте, пишите на слайде в
         <div class="konspekt">…</div>
     — на слайдах он скрыт (правило в shared/style.css), в конспекте виден;
-  * картинки ./pics/… и компоненты <FigXxx/> копирует рядом со страницей,
-    style.css лекции — тоже (правила .slidev-layout -> .vp-doc).
+  * картинки ./pics/… и style.css копирует рядом со страницей,
+    компоненты Vue импортирует из исходных папок вместе с их зависимостями.
 
 Запуск (из корня репозитория):
     python tools/slides2notes.py                 # все лекции
@@ -127,7 +127,7 @@ ONLY_BR = re.compile(r"^\s*(?:<br\s*/?>\s*)+$", re.M)
 V_ATTR = re.compile(r"\s+v-(?:click|after|click-hide)(?:=\"[^\"]*\")?(?=[\s>/])")
 IMG_SRC = re.compile(r"""(src\s*=\s*['"])\./(pics/[^'"]+)(['"])""")
 MD_IMG = re.compile(r"(!\[[^\]]*\]\()\./(pics/[^)\s]+)")
-FIG = re.compile(r"<(Fig[A-Z]\w*)\b")
+COMPONENT = re.compile(r"<([A-Z]\w*)\b")
 
 
 def strip_code(text: str) -> str:
@@ -201,6 +201,8 @@ def fix_html(text: str) -> str:
     # <img src='a.svg', width=370>: запятая между атрибутами. Slidev её
     # прощает, а Vue в браузере падает на ней, и страница не открывается.
     text = HTML_TAG.sub(lambda m: re.sub(r"""(['"])\s*,(?=\s)""", r"\1", m.group(0)), text)
+    # Пояснения к расположению колонок и ссылки для печатной версии.
+    text = re.sub(r'<span class="slides-only">.*?</span>', '', text)
     # <center> устарел и Vue считает его компонентом -> обычный div
     text = text.replace("<center>", '<div class="center">').replace("</center>", "</div>")
     return text
@@ -218,6 +220,41 @@ def clean_slide(text: str) -> tuple[str, str | None]:
     text = outside_code(text, fix_html)
     text = v_click_to_details(text)
     return text.strip("\n"), note
+
+
+# Разметка двух колонок Slidev. У каждого листинга сохраняем вводный текст,
+# код и вывод, а пояснение ко второй колонке переносим перед общим примером.
+LISTING = re.compile(
+    r'<div class="listing(?: [\w-]+)*"(?: data-notes-class="(\w+)")?><div>\s*'
+    r'(.*?)\s*</div><div>\s*(.*?)\s*</div></div>', re.S)
+PYTHON_BLOCK = re.compile(r'^```python\n(.*?)\n```[ \t]*$', re.M | re.S)
+
+
+def merge_listing(text: str, classes: dict[str, str]) -> str:
+    listing = LISTING.search(text)
+    if not listing:
+        return text
+    name, left, right = listing.groups()
+    body = left + "\n\n" + right
+    # Иногда определение метода идёт над обеими колонками, а под ним
+    # располагаются вызов и вывод программы.
+    start = listing.start()
+    if name and (method := PYTHON_BLOCK.search(text, 0, start)):
+        start = method.start()
+        body = text[start:listing.start()] + body
+    parts = PYTHON_BLOCK.split(body)
+    if len(parts) == 5:
+        intro, first, explanation, second, tail = parts
+        # Собираем класс по мере его расширения. В пример не попадают
+        # вызовы и вывод программы с предыдущих слайдов.
+        previous = classes.get(name, "")
+        if previous:
+            first = previous + "\n\n" + first
+        if name:
+            classes[name] = first if previous else first + "\n\n" + second
+        code = f"```python\n{first}\n\n{second}\n```"
+        body = "\n\n".join(s.strip() for s in (intro, explanation, code, tail) if s.strip())
+    return text[:start] + body + text[listing.end():]
 
 
 def is_section(slide: dict) -> bool:
@@ -263,6 +300,7 @@ def convert(folder: Path, slides_base: str) -> dict:
     last_ref_idx: int | None = None
     sec_idx: int | None = None
     ref_nos: list[int] = []
+    classes: dict[str, str] = {}
     notes_skipped = 0
     for s in slides:
         if is_cover_or_end(s):
@@ -270,14 +308,19 @@ def convert(folder: Path, slides_base: str) -> dict:
         if s["fm"].get("hide") in ("true", "True") or s["fm"].get("disabled") in ("true", "True"):
             continue
         t = title_of(s["text"])
-        if is_section(s):
+        # Титул раздела с классом chapter может содержать вводный абзац или схему.
+        chapter = "chapter" in s["fm"].get("class", "").split()
+        if not chapter and is_section(s):
             section = t
             body.append(f"\n## {t} {{#slide-{s['no']}}}\n")
             prev_title, last_ref_idx, sec_idx = t, None, len(body) - 1
             continue
         text, note = clean_slide(drop_first_h1(s["text"]))
+        text = merge_listing(text, classes)
         notes_skipped += bool(note)
-        level = "###" if section else "##"
+        if chapter:
+            section = t
+        level = "##" if chapter or not section else "###"
         text = demote_headings(text, to=len(level) + 1)
         if t and t != prev_title:
             ref_nos = [s["no"]]
@@ -306,14 +349,13 @@ def convert(folder: Path, slides_base: str) -> dict:
         else:
             print(f"    ! нет файла {rel}")
 
-    # компоненты <FigXxx/>: из папки лекции, иначе из общей components/
+    # Прямой импорт сохраняет пути к картинкам и вложенным компонентам.
     imports = []
-    for name in sorted(set(FIG.findall(md))):
+    for name in sorted(set(COMPONENT.findall(strip_code(md))) - {"LightOrDark"}):
         for cand in (folder / "components" / f"{name}.vue", ROOT / "components" / f"{name}.vue"):
             if cand.exists():
-                (out_dir / "components").mkdir(exist_ok=True)
-                shutil.copy2(cand, out_dir / "components" / cand.name)
-                imports.append(f"import {name} from './components/{name}.vue'")
+                path = cand.relative_to(out_dir, walk_up=True).as_posix()
+                imports.append(f"import {name} from '{path}'")
                 break
         else:
             print(f"    ! нет компонента {name}")
@@ -332,8 +374,13 @@ def convert(folder: Path, slides_base: str) -> dict:
     chips = "".join(f"<span>{t}</span>" for t in topics)
     updated = git_date(folder / "slides.md")
     updated_line = f"lastUpdated: {updated}\n" if updated else "lastUpdated: false\n"
+    hint = ""
+    if 'class="details custom-block answer"' in md:
+        hint = ('<span class="lec-hint">Вопросы из лекции спрятаны в блоки «Ответ»: '
+                'сначала подумайте сами.</span>')
     page = f"""---
 title: {json.dumps(f"Лекция {num}. {title}", ensure_ascii=False)}
+pageClass: {folder.name}
 outline: [2, 3]
 {updated_line}---
 
@@ -349,7 +396,7 @@ outline: [2, 3]
 
 <div class="lec-links">
 <a class="lec-btn" href="{slides_url}" target="_blank" rel="noopener">Открыть слайды</a>
-<span class="lec-hint">Вопросы из лекции спрятаны в блоки «Ответ»: сначала подумайте сами.</span>
+{hint}
 </div>
 
 {md}

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import StoryIcon from './StoryIcon.vue'
+</script>
+
 <template>
   <div class="dispatch" role="group" aria-label="Два прохода одного цикла">
     <span>Объект в pet</span><span>Вызов метода</span><span>Результат print</span>

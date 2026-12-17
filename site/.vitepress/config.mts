@@ -28,6 +28,8 @@ export default defineConfig({
   },
 
   vite: {
+    // Компоненты из lectures/ используют ту же копию Vue, что и VitePress.
+    resolve: { dedupe: ['vue'] },
     // те же утилитарные классы, что в слайдах (text-[var(--brand)], mx-auto, …)
     plugins: [UnoCSS({ presets: [presetWind3({ preflight: false })] })],
     server: { fs: { allow: ['..'] } },

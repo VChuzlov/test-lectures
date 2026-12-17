@@ -182,7 +182,7 @@ print(car.speed)
 
 **Свойство** связывает обращение к атрибуту с вызовом метода. При чтении работает **геттер**, при присваивании вызывается **сеттер**.
 
-<div class="listing"><div>
+<div class="listing" data-notes-class="Car"><div>
 
 ```python
 class Car:
@@ -257,7 +257,7 @@ print(car.brand, car.color)
 
 **Инкапсуляция** объединяет состояние и операции над ним в классе. Публичный интерфейс позволяет менять состояние по правилам класса. В `Car` со слайда 8 добавляются два метода.
 
-<div class="listing"><div>
+<div class="listing" data-notes-class="Car"><div>
 
 ```python
     def go(self, increase: int) -> None:
@@ -313,7 +313,7 @@ class: chapter flex flex-col items-center justify-center
 
 **Наследование** позволяет определить новый класс на основе существующего. Новый класс называют **подклассом**, исходный класс называют **базовым**.
 
-<div class="listing"><div>
+<div class="listing" data-notes-class="Car"><div>
 
 В класс `Car` со слайдов 8 и 10 добавляются атрибут класса и метод.
 
@@ -611,7 +611,7 @@ def read_step(text: str) -> int:
         self._speed = value
 ```
 
-<div class="listing validation"><div>
+<div class="listing validation" data-notes-class="Car"><div>
 
 ```python
 car = Car("Ferrari", "красный")
@@ -625,7 +625,7 @@ print(car.speed)
 
 </div><div>
 
-Вывод программы
+<span class="slides-only">Вывод программы</span>
 
 <pre class="output">Скорость не может быть отрицательной
 30</pre>
@@ -847,7 +847,7 @@ print(a / b, b < a)
 | `a[i]`, `a[i] = x`, `del a[i]` | `__getitem__`, `__setitem__`, `__delitem__` |
 | `x in a`, `len(a)`, `str(a)` | `__contains__`, `__len__`, `__str__` |
 
-Отдельного метода для `is` нет. Приоритет операторов задаёт язык. <a :href="'./examples/operators.pdf'" target="_blank" rel="noopener">В справочнике</a> приведены определения классов и реализации, включая побитовые операции.
+Отдельного метода для `is` нет. Приоритет операторов задаёт язык. <span class="slides-only"><a :href="'./examples/operators.pdf'" target="_blank" rel="noopener">В справочнике</a></span><a class="konspekt" :href="'../../lec-12/examples/operator_examples.py'" download>В файле с примерами на Python</a> приведены определения классов и реализации, включая побитовые операции.
 
 <div class="slide-no">Слайд {{ $nav.currentPage }} / {{ $nav.total }}</div>
 
@@ -873,7 +873,7 @@ class: chapter flex flex-col items-center justify-center
 
 # Класс для расчёта расписания
 
-Справа продолжается класс `Interval`. Для расписания нужны `*`, `//` и `%`.
+<span class="slides-only">Справа продолжается класс `Interval`. </span>Для расписания нужны `*`, `//` и `%`.
 
 <div class="listing"><div>
 
